@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cause: one small change in one gene — Slide 7 Live Demo</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter + Merriweather -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:wght@700;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Merriweather', 'Georgia', 'serif'],
+          },
+          colors: {
+            burgundy: '#6b1a3b',
+            burgundyDark: '#5c1632',
+            blush: '#fceef2',
+            blushDeep: '#f7dce5',
+            tealSlate: '#2c6e73',
+            tealLight: '#e6f2f3',
+            charcoal: '#1f2428',
+            warmBorder: '#e5dfe1',
+            bgCanvas: '#faf8f9',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    @keyframes fadeSlideUp {
+      0% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .stage-enter {
+      animation: fadeSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes rbcFlow {
+      0% { transform: translateX(-60px); }
+      100% { transform: translateX(460px); }
+    }
+    .flow-rbc-1 { animation: rbcFlow 3.4s linear infinite; }
+    .flow-rbc-2 { animation: rbcFlow 3.4s linear 1.1s infinite; }
+    .flow-rbc-3 { animation: rbcFlow 3.4s linear 2.2s infinite; }
+
+    .step-card {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+    }
+    .step-card:hover {
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body class="bg-bgCanvas text-charcoal font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Main Presentation Container -->
+  <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6 flex-1 flex flex-col justify-between gap-5">
+
+    <!-- 1. HEADER -->
+    <header class="border-b border-warmBorder pb-4 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2 mb-1.5">
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-blushDeep text-burgundy border border-burgundy/20">
+            Slide 7 Live Demo
+          </span>
+          <span class="text-xs sm:text-sm font-medium text-slate-500">4-Step Molecular Chain &bull; Use &larr; / &rarr; keys</span>
+        </div>
+        <h1 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-burgundy leading-tight">
+          Cause: one small change in one gene
+        </h1>
+        <p class="mt-1.5 text-sm sm:text-base text-slate-600 max-w-2xl">
+          Follow how a single letter change in the <strong>HBB gene</strong> alters hemoglobin protein behavior and bends a flexible red blood cell into a rigid sickle.
+        </p>
+      </div>
+
+      <!-- Auto-Play Control -->
+      <button
+        id="autoPlayBtn"
+        type="button"
+        class="self-start sm:self-end inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-blush text-burgundy border border-burgundy/30 font-bold text-sm shadow-sm transition-all active:scale-95 focus:outline-none focus:ring-2 focus:ring-burgundy"
+      >
+        <svg id="autoPlayIcon" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M8 5v14l11-7z" />
+        </svg>
+        <span id="autoPlayText">Auto-Play</span>
+      </button>
+    </header>
+
+    <!-- 2. INTERACTIVE 4-STEP HORIZONTAL STEPPER -->
+    <nav aria-label="4-Step Molecular Chain" class="space-y-2.5">
+      <!-- Progress Bar -->
+      <div class="w-full h-2 bg-blushDeep rounded-full overflow-hidden">
+        <div id="progressBar" class="h-full bg-burgundy rounded-full transition-all duration-300" style="width: 25%"></div>
+      </div>
+
+      <!-- Clickable Step Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <button type="button" data-step="0" class="step-card text-left rounded-2xl border-2 p-4 focus:outline-none focus:ring-2 focus:ring-burgundy">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="step-num w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold">1</span>
+            <span class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-white/80 border border-warmBorder text-burgundy">GAG &rarr; GTG</span>
+          </div>
+          <h2 class="font-bold text-sm sm:text-base leading-snug">The DNA changes</h2>
+          <p class="text-xs mt-1 opacity-80">One base swap in the HBB gene</p>
+        </button>
+
+        <button type="button" data-step="1" class="step-card text-left rounded-2xl border-2 p-4 focus:outline-none focus:ring-2 focus:ring-burgundy">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="step-num w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold">2</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded bg-white/80 border border-warmBorder text-burgundy">HbS</span>
+          </div>
+          <h2 class="font-bold text-sm sm:text-base leading-snug">The protein changes</h2>
+          <p class="text-xs mt-1 opacity-80">Glutamic acid &rarr; Valine</p>
+        </button>
+
+        <button type="button" data-step="2" class="step-card text-left rounded-2xl border-2 p-4 focus:outline-none focus:ring-2 focus:ring-burgundy">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="step-num w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold">3</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded bg-white/80 border border-warmBorder text-burgundy">Stiff rods</span>
+          </div>
+          <h2 class="font-bold text-sm sm:text-base leading-snug">Hemoglobin sticks</h2>
+          <p class="text-xs mt-1 opacity-80">Low oxygen triggers clumping</p>
+        </button>
+
+        <button type="button" data-step="3" class="step-card text-left rounded-2xl border-2 p-4 focus:outline-none focus:ring-2 focus:ring-burgundy">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="step-num w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold">4</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded bg-white/80 border border-warmBorder text-burgundy">Sickle shape</span>
+          </div>
+          <h2 class="font-bold text-sm sm:text-base leading-snug">The cell bends</h2>
+          <p class="text-xs mt-1 opacity-80">Blocks small blood vessels</p>
+        </button>
+      </div>
+    </nav>
+
+    <!-- 3. LARGE INTERACTIVE FOCAL STAGE -->
+    <main class="bg-white rounded-3xl border border-warmBorder shadow-sm p-5 sm:p-7 flex-1 flex flex-col justify-between gap-5">
+      <!-- Dynamic Stage Header + Sub-toggle -->
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-warmBorder pb-4">
+        <div>
+          <span id="stageBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wide bg-blush text-burgundy border border-burgundy/20 mb-1">
+            Step 1 of 4
+          </span>
+          <h2 id="stageTitle" class="font-serif text-xl sm:text-2xl font-black text-charcoal">
+            The DNA changes
+          </h2>
+          <p id="stageDesc" class="text-sm sm:text-base text-slate-600 mt-0.5">
+            In the HBB gene (beta-globin chain), a single letter swaps from <strong>A</strong> to <strong>T</strong>.
+          </p>
+        </div>
+
+        <!-- Contextual Interactive Toggle (Normal vs. Mutant / Low O2) -->
+        <div class="inline-flex bg-bgCanvas p-1 rounded-xl border border-warmBorder self-start sm:self-center" role="group" aria-label="Compare normal and mutant state">
+          <button id="toggleNormal" type="button" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all">
+            Normal
+          </button>
+          <button id="toggleMutant" type="button" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all">
+            Mutant (HbS)
+          </button>
+        </div>
+      </div>
+
+      <!-- Inline SVG Illustration Stage -->
+      <div id="svgStage" class="w-full flex-1 min-h-[240px] sm:min-h-[270px] flex items-center justify-center bg-bgCanvas rounded-2xl border border-warmBorder/80 p-4 overflow-hidden">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <!-- Prev / Next Navigation Footer -->
+      <div class="flex items-center justify-between pt-1">
+        <button
+          id="prevBtn"
+          type="button"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-warmBorder text-charcoal font-bold text-sm transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+          Previous
+        </button>
+
+        <div class="flex items-center gap-2" aria-hidden="true">
+          <span class="dot w-2.5 h-2.5 rounded-full bg-burgundy transition-all"></span>
+          <span class="dot w-2.5 h-2.5 rounded-full bg-blushDeep transition-all"></span>
+          <span class="dot w-2.5 h-2.5 rounded-full bg-blushDeep transition-all"></span>
+          <span class="dot w-2.5 h-2.5 rounded-full bg-blushDeep transition-all"></span>
+        </div>
+
+        <button
+          id="nextBtn"
+          type="button"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-burgundy hover:bg-burgundyDark text-white font-bold text-sm shadow-sm transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+        >
+          Next
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </main>
+
+    <!-- 4. BOTTOM SOURCE LINE -->
+    <footer class="text-xs sm:text-sm text-slate-500 text-center sm:text-left px-1">
+      Sources: MedlinePlus Genetics (HBB gene); CDC; Harvard Health Publishing
+    </footer>
+
+  </div>
+
+  <script>
+    // --- App State ---
+    const state = {
+      step: 0,           // 0..3
+      mutantMode: true,  // true = Mutant / Low O2 / Sickle, false = Normal
+      autoPlayId: null,
+    };
+
+    const stepsMeta = [
+      {
+        badge: 'Step 1 of 4',
+        title: 'The DNA changes',
+        desc: 'In the HBB gene (beta-globin chain), a single nucleotide letter changes from <strong>A</strong> to <strong>T</strong> (<strong>GAG &rarr; GTG</strong>).',
+        normalLabel: 'Normal: GAG',
+        mutantLabel: 'Mutant: GTG',
+      },
+      {
+        badge: 'Step 2 of 4',
+        title: 'The protein changes',
+        desc: 'The 6th amino acid switches from <strong>Glutamic acid</strong> (hydrophilic, water-loving) to <strong>Valine</strong> (hydrophobic, sticky), forming <strong>Hemoglobin S</strong>.',
+        normalLabel: 'Glutamic Acid',
+        mutantLabel: 'Valine (HbS)',
+      },
+      {
+        badge: 'Step 3 of 4',
+        title: 'Hemoglobin sticks',
+        desc: 'When oxygen is low, the sticky hydrophobic patches pull Hemoglobin S molecules together into <strong>long, stiff rods</strong>.',
+        normalLabel: 'Normal / Solubilized',
+        mutantLabel: 'Low Oxygen (Rods)',
+      },
+      {
+        badge: 'Step 4 of 4',
+        title: 'The cell bends',
+        desc: 'Stiff rods stretch the red blood cell into a rigid <strong>sickle shape</strong> that gets stuck and blocks small blood vessels.',
+        normalLabel: 'Normal Flow',
+        mutantLabel: 'Sickle Blockage',
+      }
+    ];
+
+    // --- Inline SVG Builders for Each Step ---
+    function getStep1SVG(isMutant) {
+      const centerBase = isMutant ? 'T' : 'A';
+      const centerFill = isMutant ? '#6b1a3b' : '#2c6e73';
+      const centerBg = isMutant ? '#fceef2' : '#e6f2f3';
+      const codonLabel = isMutant ? 'Mutant DNA Codon: GTG' : 'Normal DNA Codon: GAG';
+
+      return `
+        <svg viewBox="0 0 640 220" class="w-full max-w-2xl h-auto stage-enter" role="img" aria-label="DNA codon comparison ${codonLabel}">
+          <!-- Backbone strand -->
+          <rect x="40" y="96" width="560" height="16" rx="8" fill="#e5dfe1" />
+          <text x="320" y="34" text-anchor="middle" font-size="18" font-weight="800" fill="${centerFill}">${codonLabel}</text>
+
+          <!-- Left Flanking Codon -->
+          <g transform="translate(80, 72)">
+            <rect width="120" height="64" rx="14" fill="#ffffff" stroke="#d4cbce" stroke-width="2" />
+            <text x="60" y="40" text-anchor="middle" font-size="22" font-weight="700" fill="#64748b" font-family="monospace">C T C</text>
+            <text x="60" y="88" text-anchor="middle" font-size="12" font-weight="600" fill="#94a3b8">Codon 5</text>
+          </g>
+
+          <!-- Target Codon 6 (GAG vs GTG) -->
+          <g transform="translate(230, 56)">
+            <rect width="180" height="96" rx="18" fill="${centerBg}" stroke="${centerFill}" stroke-width="3" />
+            <!-- G -->
+            <rect x="16" y="18" width="44" height="60" rx="10" fill="#ffffff" stroke="${centerFill}" stroke-width="1.5" />
+            <text x="38" y="57" text-anchor="middle" font-size="28" font-weight="800" fill="#1f2428" font-family="monospace">G</text>
+            <!-- A or T (Highlighted) -->
+            <rect x="68" y="12" width="44" height="72" rx="10" fill="${centerFill}" />
+            <text x="90" y="57" text-anchor="middle" font-size="30" font-weight="900" fill="#ffffff" font-family="monospace">${centerBase}</text>
+            <!-- G -->
+            <rect x="120" y="18" width="44" height="60" rx="10" fill="#ffffff" stroke="${centerFill}" stroke-width="1.5" />
+            <text x="142" y="57" text-anchor="middle" font-size="28" font-weight="800" fill="#1f2428" font-family="monospace">G</text>
+            <text x="90" y="120" text-anchor="middle" font-size="13" font-weight="800" fill="${centerFill}">
+              ${isMutant ? 'Single Base Swap: A → T' : 'Normal Codon 6 (HBB Gene)'}
+            </text>
+          </g>
+
+          <!-- Right Flanking Codon -->
+          <g transform="translate(440, 72)">
+            <rect width="120" height="64" rx="14" fill="#ffffff" stroke="#d4cbce" stroke-width="2" />
+            <text x="60" y="40" text-anchor="middle" font-size="22" font-weight="700" fill="#64748b" font-family="monospace">G A G</text>
+            <text x="60" y="88" text-anchor="middle" font-size="12" font-weight="600" fill="#94a3b8">Codon 7</text>
+          </g>
+        </svg>
+      `;
+    }
+
+    function getStep2SVG(isMutant) {
+      const accent = isMutant ? '#6b1a3b' : '#2c6e73';
+      const bg = isMutant ? '#fceef2' : '#e6f2f3';
+
+      return `
+        <svg viewBox="0 0 640 220" class="w-full max-w-2xl h-auto stage-enter" role="img" aria-label="Amino acid comparison">
+          <!-- Left: Glutamic Acid (Normal) -->
+          <g transform="translate(65, 38)" opacity="${isMutant ? '0.45' : '1'}">
+            <rect width="220" height="148" rx="22" fill="#e6f2f3" stroke="#2c6e73" stroke-width="${isMutant ? '2' : '4'}" />
+            <circle cx="110" cy="54" r="32" fill="#2c6e73" />
+            <text x="110" y="61" text-anchor="middle" font-size="20" font-weight="900" fill="#ffffff">Glu</text>
+            <text x="110" y="108" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2428">Glutamic Acid</text>
+            <text x="110" y="130" text-anchor="middle" font-size="12" font-weight="700" fill="#2c6e73">Hydrophilic (water-loving)</text>
+          </g>
+
+          <!-- Arrow -->
+          <g transform="translate(302, 98)">
+            <path d="M 0 12 L 26 12 L 26 2 L 42 16 L 26 30 L 26 20 L 0 20 Z" fill="${accent}" />
+          </g>
+
+          <!-- Right: Valine (Mutant) -->
+          <g transform="translate(355, 38)" opacity="${isMutant ? '1' : '0.45'}">
+            <rect width="220" height="148" rx="22" fill="#fceef2" stroke="#6b1a3b" stroke-width="${isMutant ? '4' : '2'}" />
+            <circle cx="110" cy="54" r="32" fill="#6b1a3b" />
+            <!-- Sticky hydrophobic halo -->
+            <circle cx="136" cy="36" r="10" fill="#f59e0b" stroke="#ffffff" stroke-width="2" />
+            <text x="110" y="61" text-anchor="middle" font-size="20" font-weight="900" fill="#ffffff">Val</text>
+            <text x="110" y="108" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2428">Valine (HbS)</text>
+            <text x="110" y="130" text-anchor="middle" font-size="12" font-weight="700" fill="#6b1a3b">Hydrophobic (sticky patch)</text>
+          </g>
+        </svg>
+      `;
+    }
+
+    function getStep3SVG(isMutant) {
+      if (!isMutant) {
+        return `
+          <svg viewBox="0 0 640 220" class="w-full max-w-2xl h-auto stage-enter" role="img" aria-label="Normal floating hemoglobin molecules">
+            <text x="320" y="34" text-anchor="middle" font-size="16" font-weight="800" fill="#2c6e73">Separate, Soluble Hemoglobin Molecules</text>
+            <g transform="translate(135, 118)">
+              <circle r="32" fill="#2c6e73" /><text y="6" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">Hb</text>
+            </g>
+            <g transform="translate(260, 88)">
+              <circle r="32" fill="#2c6e73" /><text y="6" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">Hb</text>
+            </g>
+            <g transform="translate(385, 134)">
+              <circle r="32" fill="#2c6e73" /><text y="6" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">Hb</text>
+            </g>
+            <g transform="translate(505, 100)">
+              <circle r="32" fill="#2c6e73" /><text y="6" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">Hb</text>
+            </g>
+            <text x="320" y="196" text-anchor="middle" font-size="13" font-weight="600" fill="#64748b">Molecules stay apart and keep the red blood cell flexible.</text>
+          </svg>
+        `;
+      }
+      return `
+        <svg viewBox="0 0 640 220" class="w-full max-w-2xl h-auto stage-enter" role="img" aria-label="Hemoglobin S polymerized into stiff rods">
+          <text x="320" y="34" text-anchor="middle" font-size="16" font-weight="800" fill="#6b1a3b">Low Oxygen: Hemoglobin S Links into Stiff Rods</text>
+          <!-- Polymer rod spine -->
+          <line x1="120" y1="115" x2="520" y2="115" stroke="#f59e0b" stroke-width="14" stroke-linecap="round" opacity="0.45" />
+          <!-- Linked HbS molecules -->
+          <g transform="translate(145, 115)">
+            <circle r="32" fill="#6b1a3b" stroke="#5c1632" stroke-width="3" />
+            <circle cx="28" cy="0" r="8" fill="#f59e0b" stroke="#fff" stroke-width="1.5" />
+            <text y="6" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">HbS</text>
+          </g>
+          <g transform="translate(260, 115)">
+            <circle r="32" fill="#6b1a3b" stroke="#5c1632" stroke-width="3" />
+            <circle cx="28" cy="0" r="8" fill="#f59e0b" stroke="#fff" stroke-width="1.5" />
+            <text y="6" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">HbS</text>
+          </g>
+          <g transform="translate(375, 115)">
+            <circle r="32" fill="#6b1a3b" stroke="#5c1632" stroke-width="3" />
+            <circle cx="28" cy="0" r="8" fill="#f59e0b" stroke="#fff" stroke-width="1.5" />
+            <text y="6" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">HbS</text>
+          </g>
+          <g transform="translate(490, 115)">
+            <circle r="32" fill="#6b1a3b" stroke="#5c1632" stroke-width="3" />
+            <text y="6" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">HbS</text>
+          </g>
+          <text x="320" y="196" text-anchor="middle" font-size="13" font-weight="600" fill="#6b1a3b">Rigid fibers push outward against the red blood cell membrane.</text>
+        </svg>
+      `;
+    }
+
+    function getStep4SVG(isMutant) {
+      if (!isMutant) {
+        return `
+          <svg viewBox="0 0 640 220" class="w-full max-w-2xl h-auto stage-enter" role="img" aria-label="Healthy red blood cells flowing smoothly">
+            <text x="320" y="32" text-anchor="middle" font-size="16" font-weight="800" fill="#2c6e73">Smooth Flow Through a Small Blood Vessel</text>
+            <!-- Capillary walls -->
+            <rect x="60" y="64" width="520" height="96" rx="18" fill="#f9f0f3" stroke="#e5b8c7" stroke-width="3" />
+            <g clip-path="url(#capClipNormal)">
+              <defs><clipPath id="capClipNormal"><rect x="60" y="64" width="520" height="96" rx="18" /></clipPath></defs>
+              <g class="flow-rbc-1">
+                <ellipse cx="100" cy="112" rx="28" ry="20" fill="#c92a42" stroke="#8f182a" stroke-width="2" />
+                <ellipse cx="100" cy="112" rx="12" ry="7" fill="#9e1f33" opacity="0.6" />
+              </g>
+              <g class="flow-rbc-2">
+                <ellipse cx="100" cy="112" rx="28" ry="20" fill="#c92a42" stroke="#8f182a" stroke-width="2" />
+                <ellipse cx="100" cy="112" rx="12" ry="7" fill="#9e1f33" opacity="0.6" />
+              </g>
+              <g class="flow-rbc-3">
+                <ellipse cx="100" cy="112" rx="28" ry="20" fill="#c92a42" stroke="#8f182a" stroke-width="2" />
+                <ellipse cx="100" cy="112" rx="12" ry="7" fill="#9e1f33" opacity="0.6" />
+              </g>
+            </g>
+            <text x="320" y="194" text-anchor="middle" font-size="13" font-weight="600" fill="#2c6e73">Round, flexible cells pass easily to deliver oxygen.</text>
+          </svg>
+        `;
+      }
+      return `
+        <svg viewBox="0 0 640 220" class="w-full max-w-2xl h-auto stage-enter" role="img" aria-label="Sickle cells blocking capillary flow">
+          <text x="320" y="32" text-anchor="middle" font-size="16" font-weight="800" fill="#6b1a3b">Sickle Cells Get Stuck &amp; Block Blood Flow</text>
+          <!-- Capillary walls -->
+          <rect x="60" y="64" width="520" height="96" rx="18" fill="#f9f0f3" stroke="#d994aa" stroke-width="3" />
+          <!-- Stuck sickle cell pileup -->
+          <g transform="translate(300, 112)">
+            <path d="M -26 26 C -20 -26, 26 -26, 30 22 C 12 -4, -10 -4, -26 26 Z" fill="#6b1a3b" stroke="#470f26" stroke-width="2.5" transform="rotate(-18)" />
+          </g>
+          <g transform="translate(345, 98)">
+            <path d="M -26 26 C -20 -26, 26 -26, 30 22 C 12 -4, -10 -4, -26 26 Z" fill="#9e1f33" stroke="#5c1632" stroke-width="2.5" transform="rotate(62)" />
+          </g>
+          <g transform="translate(335, 130)">
+            <path d="M -24 24 C -18 -24, 24 -24, 28 20 C 10 -4, -10 -4, -24 24 Z" fill="#6b1a3b" stroke="#470f26" stroke-width="2.5" transform="rotate(-85)" />
+          </g>
+          <!-- Backed-up cells on the left -->
+          <ellipse cx="165" cy="112" rx="24" ry="18" fill="#c92a42" stroke="#8f182a" stroke-width="2" />
+          <ellipse cx="222" cy="112" rx="24" ry="18" fill="#c92a42" stroke="#8f182a" stroke-width="2" />
+          <!-- Stop indicator -->
+          <rect x="420" y="88" width="128" height="48" rx="12" fill="#fceef2" stroke="#6b1a3b" stroke-width="2" />
+          <text x="484" y="117" text-anchor="middle" font-size="13" font-weight="800" fill="#6b1a3b">Blocked Flow</text>
+          <text x="320" y="194" text-anchor="middle" font-size="13" font-weight="600" fill="#6b1a3b">Rigid sickle cells jam in small vessels, reducing oxygen delivery.</text>
+        </svg>
+      `;
+    }
+
+    // --- Render ---
+    function render() {
+      const meta = stepsMeta[state.step];
+
+      // Progress Bar
+      document.getElementById('progressBar').style.width = `${(state.step + 1) * 25}%`;
+
+      // Stepper Cards
+      document.querySelectorAll('.step-card').forEach((card, idx) => {
+        const active = idx === state.step;
+        const num = card.querySelector('.step-num');
+        if (active) {
+          card.className = 'step-card text-left rounded-2xl border-2 p-4 focus:outline-none focus:ring-2 focus:ring-burgundy bg-blush border-burgundy shadow-sm text-charcoal';
+          num.className = 'step-num w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold bg-burgundy text-white';
+        } else {
+          card.className = 'step-card text-left rounded-2xl border-2 p-4 focus:outline-none focus:ring-2 focus:ring-burgundy bg-white border-warmBorder text-slate-600 hover:border-burgundy/40';
+          num.className = 'step-num w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold bg-blushDeep text-burgundy';
+        }
+      });
+
+      // Stage Header
+      document.getElementById('stageBadge').textContent = meta.badge;
+      document.getElementById('stageTitle').textContent = meta.title;
+      document.getElementById('stageDesc').innerHTML = meta.desc;
+
+      // Toggle buttons
+      const tNorm = document.getElementById('toggleNormal');
+      const tMut = document.getElementById('toggleMutant');
+      tNorm.textContent = meta.normalLabel;
+      tMut.textContent = meta.mutantLabel;
+
+      tNorm.className = !state.mutantMode
+        ? 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-tealSlate text-white shadow-sm'
+        : 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-600 hover:bg-white';
+
+      tMut.className = state.mutantMode
+        ? 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-burgundy text-white shadow-sm'
+        : 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-600 hover:bg-white';
+
+      // SVG Stage
+      const stage = document.getElementById('svgStage');
+      if (state.step === 0) stage.innerHTML = getStep1SVG(state.mutantMode);
+      else if (state.step === 1) stage.innerHTML = getStep2SVG(state.mutantMode);
+      else if (state.step === 2) stage.innerHTML = getStep3SVG(state.mutantMode);
+      else stage.innerHTML = getStep4SVG(state.mutantMode);
+
+      // Prev / Next buttons & dots
+      document.getElementById('prevBtn').disabled = state.step === 0;
+      document.getElementById('nextBtn').disabled = state.step === 3;
+      document.querySelectorAll('.dot').forEach((d, idx) => {
+        d.className = idx === state.step
+          ? 'dot w-6 h-2.5 rounded-full bg-burgundy transition-all'
+          : 'dot w-2.5 h-2.5 rounded-full bg-blushDeep transition-all';
+      });
+    }
+
+    function stopAutoPlay() {
+      if (state.autoPlayId) {
+        clearInterval(state.autoPlayId);
+        state.autoPlayId = null;
+      }
+      document.getElementById('autoPlayText').textContent = 'Auto-Play';
+      document.getElementById('autoPlayIcon').innerHTML = '<path d="M8 5v14l11-7z" />';
+    }
+
+    function toggleAutoPlay() {
+      if (state.autoPlayId) {
+        stopAutoPlay();
+      } else {
+        document.getElementById('autoPlayText').textContent = 'Pause';
+        document.getElementById('autoPlayIcon').innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />';
+        state.autoPlayId = setInterval(() => {
+          state.step = (state.step + 1) % 4;
+          render();
+        }, 3200);
+      }
+    }
+
+    // --- Event Listeners ---
+    document.querySelectorAll('.step-card').forEach(card => {
+      card.addEventListener('click', () => {
+        stopAutoPlay();
+        state.step = Number(card.dataset.step);
+        render();
+      });
+    });
+
+    document.getElementById('toggleNormal').addEventListener('click', () => {
+      state.mutantMode = false;
+      render();
+    });
+
+    document.getElementById('toggleMutant').addEventListener('click', () => {
+      state.mutantMode = true;
+      render();
+    });
+
+    document.getElementById('prevBtn').addEventListener('click', () => {
+      stopAutoPlay();
+      if (state.step > 0) {
+        state.step--;
+        render();
+      }
+    });
+
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      stopAutoPlay();
+      if (state.step < 3) {
+        state.step++;
+        render();
+      }
+    });
+
+    document.getElementById('autoPlayBtn').addEventListener('click', toggleAutoPlay);
+
+    // Keyboard navigation (Left / Right arrow keys)
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' && state.step < 3) {
+        stopAutoPlay();
+        state.step++;
+        render();
+      } else if (e.key === 'ArrowLeft' && state.step > 0) {
+        stopAutoPlay();
+        state.step--;
+        render();
+      }
+    });
+
+    // Initial render
+    render();
+  </script>
+</body>
+</html>
